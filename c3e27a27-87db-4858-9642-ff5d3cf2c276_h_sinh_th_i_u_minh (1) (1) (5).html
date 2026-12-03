@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ sinh thái U Minh - Khám phá Di sản Rừng Tràm Đất Than Bùn</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#0a1f16',
+                            900: '#123325',
+                            800: '#1a4734',
+                            700: '#235e45',
+                            600: '#2e7858',
+                            500: '#3d966f',
+                            100: '#e6f4ed',
+                            50: '#f3faf6',
+                        },
+                        moss: {
+                            600: '#5c6b3c',
+                            500: '#74874b',
+                            100: '#f0f3e8',
+                        },
+                        peat: {
+                            900: '#2c1e14',
+                            800: '#453020',
+                            700: '#5e422c',
+                            600: '#7a573b',
+                            100: '#f5efe9',
+                            50: '#faf7f4',
+                        },
+                        honey: {
+                            600: '#b87614',
+                            500: '#d99121',
+                            400: '#eab049',
+                            100: '#fcf3e1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles & subtle nature textures */
+        body {
+            background-color: #faf9f5;
+            color: #1c2420;
+        }
+        .hero-pattern {
+            background-color: #123325;
+            background-image: radial-gradient(circle at 15% 50%, rgba(46, 120, 88, 0.35) 0%, transparent 50%),
+                              radial-gradient(circle at 85% 30%, rgba(217, 145, 33, 0.2) 0%, transparent 45%),
+                              linear-gradient(135deg, #0a1f16 0%, #163d2c 55%, #243b24 100%);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px -6px rgba(18, 51, 37, 0.12);
+        }
+        .tab-active {
+            background-color: #1a4734;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(26, 71, 52, 0.25);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f0ea;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8fa399;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2e7858;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-forest-600 selection:text-white">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-forest-900/10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand Logo & Name -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-forest-800 to-forest-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Custom Melaleuca Leaf & Peatland SVG Icon -->
+                        <svg class="w-6 h-6 text-honey-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22v-9" />
+                            <path d="M12 13C7 13 4 9.5 4 5c4.5 0 8 3 8 8Z" fill="currentColor" fill-opacity="0.25"/>
+                            <path d="M12 13c5 0 8-3.5 8-8-4.5 0-8 3-8 8Z" fill="currentColor" fill-opacity="0.25"/>
+                            <path d="M12 17c-3.5 0-6-2.5-6-5.5 3.2 0 6 2.2 6 5.5Z" />
+                            <path d="M12 17c3.5 0 6-2.5 6-5.5-3.2 0-6 2.2-6 5.5Z" />
+                            <path d="M4 22h16" stroke="#eab049" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg md:text-xl tracking-tight text-forest-900 block leading-none">
+                            Hệ sinh thái U Minh
+                        </span>
+                        <span class="text-[11px] md:text-xs font-medium text-peat-600 tracking-wide">
+                            Rừng Tràm Đất Than Bùn ĐBSCL
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#tong-quan" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-forest-50 transition-colors">Tổng quan</a>
+                    <a href="#kham-pha-hai-vung" onclick="setRegionFilter('thuong')" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-forest-50 transition-colors">U Minh Thượng</a>
+                    <a href="#kham-pha-hai-vung" onclick="setRegionFilter('ha')" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-forest-50 transition-colors">U Minh Hạ</a>
+                    <a href="#so-sanh" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-forest-50 transition-colors">Đối chiếu sinh thái</a>
+                    <a href="#sinh-vat" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold bg-forest-800 text-white hover:bg-forest-700 shadow-sm transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-honey-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        Tra cứu loài
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl text-forest-900 hover:bg-forest-50 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#tong-quan" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-forest-50">Tổng quan sinh thái</a>
+            <a href="#kham-pha-hai-vung" onclick="setRegionFilter('thuong')" class="block px-3 py-2.5 rounded-lg text-base font-medium text-forest-800 hover:bg-forest-50">VQG U Minh Thượng (An Giang)</a>
+            <a href="#kham-pha-hai-vung" onclick="setRegionFilter('ha')" class="block px-3 py-2.5 rounded-lg text-base font-medium text-peat-800 hover:bg-peat-50">VQG U Minh Hạ (Cà Mau)</a>
+            <a href="#so-sanh" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-800 hover:bg-forest-50">Bảng đối chiếu U Minh Thượng & Hạ</a>
+            <a href="#sinh-vat" class="block px-3 py-2.5 rounded-lg text-base font-semibold bg-forest-800 text-white text-center mt-2">Thư viện Động Thực Vật</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <section class="hero-pattern relative overflow-hidden text-white pt-14 pb-20 md:pt-24 md:pb-28">
+        <!-- Decorative Background SVG Waves & Foliage -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 1440 600" fill="none" preserveAspectRatio="none">
+                <path d="M-100 450 C 250 320, 550 550, 900 420 C 1200 310, 1380 460, 1550 380 L 1550 650 L -100 650 Z" fill="#eab049"/>
+                <path d="M-100 520 C 300 420, 650 600, 1050 480 C 1300 400, 1450 520, 1600 480 L 1600 650 L -100 650 Z" fill="#3d966f"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-honey-400 text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-honey-400 animate-pulse"></span>
+                    Khu Dự trữ Sinh quyển Thế giới • Cập nhật địa giới hành chính mới
+                </div>
+                
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight mb-6">
+                    Hệ sinh thái <span class="text-transparent bg-clip-text bg-gradient-to-r from-honey-400 via-amber-200 to-emerald-300">U Minh</span>
+                </h1>
+                
+                <p class="text-base sm:text-lg md:text-xl text-forest-100/90 leading-relaxed mb-8 font-normal">
+                    Khám phá báu vật thiên nhiên kỳ vĩ bậc nhất Đông Nam Á — hệ sinh thái rừng tràm ngập nước trên nền đất than bùn cổ xưa 6.000 năm tuổi, trải dài qua hai vùng sinh thái đặc trưng: <strong class="text-white font-semibold">U Minh Thượng</strong> (tỉnh An Giang mới) và <strong class="text-white font-semibold">U Minh Hạ</strong> (tỉnh Cà Mau mới).
+                </p>
+
+                <!-- Quick Jump CTA Buttons -->
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                    <a href="#kham-pha-hai-vung" onclick="setRegionFilter('all')" class="px-6 py-3.5 rounded-xl bg-honey-500 hover:bg-honey-400 text-forest-950 font-bold text-sm sm:text-base shadow-lg shadow-honey-500/20 transition-all flex items-center gap-2">
+                        <span>Khám phá 2 phân khu</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                    </a>
+                    <a href="#so-sanh" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base backdrop-blur-sm transition-all">
+                        So sánh Thượng & Hạ
+                    </a>
+                </div>
+            </div>
+
+            <!-- Key Ecological Metrics Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12 sm:mt-16 pt-8 border-t border-white/15">
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-honey-400">~6.000 năm</div>
+                    <div class="text-xs sm:text-sm text-forest-100/80 mt-1">Tuổi địa chất tầng đất than bùn</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-emerald-300">&gt; 16.500 ha</div>
+                    <div class="text-xs sm:text-sm text-forest-100/80 mt-1">Tổng diện tích vùng lõi 2 VQG</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-honey-400">400+ loài</div>
+                    <div class="text-xs sm:text-sm text-forest-100/80 mt-1">Thực vật bậc cao đặc trưng</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-emerald-300">250+ loài</div>
+                    <div class="text-xs sm:text-sm text-forest-100/80 mt-1">Chim, thú, bò sát quý hiếm Sách Đỏ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PHẦN 1: TỔNG QUAN SINH THÁI ==================== -->
+    <section id="tong-quan" class="py-14 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm border border-forest-900/10">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-forest-700 bg-forest-50 px-3 py-1 rounded-lg">
+                        Tổng quan địa sinh học & Hành chính
+                    </div>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-forest-950 leading-tight">
+                        Vùng rừng tràm trên đất than bùn độc đáo nhất Việt Nam và Đông Nam Á
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed text-base">
+                        Rừng U Minh là tên gọi chung của vùng rừng ngập nước rộng lớn nằm ở phía Tây Nam bán đảo Cà Mau, thuộc mạng lưới <strong>Khu Dự trữ Sinh quyển Thế giới</strong> được UNESCO công nhận. Điểm độc đáo làm nên giá trị toàn cầu của U Minh chính là sự kết hợp giữa quần xã rừng tràm nguyên sinh/tái sinh (<em class="text-forest-800 font-medium">Melaleuca cajuputi</em>) phát triển trên lớp trầm tích than bùn (peatland) giàu hữu cơ tích tụ qua hàng thiên niên kỷ.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed text-base">
+                        Hệ sinh thái này đóng vai trò như một "bể chứa carbon khổng lồ" tự nhiên, điều hòa nguồn nước ngọt, ngăn mặn, chống xói lở và là mái nhà chung của hàng trăm loài động thực vật đặc hữu vùng đất ngập nước nhiệt đới. Do sự phân tách tự nhiên bởi hệ thống sông Cái Lớn và sông Trẹm, vùng sinh thái này chia thành hai khu vực riêng biệt với đặc tính thủy văn khác nhau: <strong>U Minh Thượng</strong> và <strong>U Minh Hạ</strong>.
+                    </p>
+
+                    <!-- Administrative Reform Update Callout -->
+                    <div class="bg-peat-50 border-l-4 border-honey-500 rounded-r-2xl p-4 sm:p-5 mt-4">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-honey-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div class="text-sm text-peat-900 leading-relaxed">
+                                <strong class="font-bold text-peat-950 block mb-1">Cập nhật đơn vị hành chính mới (Sau sáp nhập cấp tỉnh năm 2025):</strong>
+                                Theo nghị quyết sắp xếp đơn vị hành chính cấp tỉnh vùng Đồng bằng sông Cửu Long:
+                                <ul class="list-disc list-inside mt-1 space-y-1 text-peat-800">
+                                    <li><strong>Vùng U Minh Thượng:</strong> Thuộc địa bàn <strong>tỉnh An Giang mới</strong> (hình thành trên cơ sở sáp nhập tỉnh Kiên Giang và tỉnh An Giang).</li>
+                                    <li><strong>Vùng U Minh Hạ:</strong> Thuộc địa bàn <strong>tỉnh Cà Mau mới</strong> (hình thành trên cơ sở sáp nhập tỉnh Bạc Liêu và tỉnh Cà Mau).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Peatland Layer Illustration Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-gradient-to-b from-forest-50 to-peat-100 rounded-2xl p-6 border border-peat-700/15 shadow-inner">
+                        <h3 class="font-display font-bold text-lg text-forest-950 mb-4 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-peat-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                            Cấu trúc phẫu diện Đất Than Bùn U Minh
+                        </h3>
+                        
+                        <!-- Visual Geological Stratigraphy Diagram -->
+                        <div class="space-y-2.5 text-sm">
+                            <div class="bg-emerald-100/90 border border-emerald-300 rounded-xl p-3.5">
+                                <div class="font-bold text-forest-900 flex justify-between">
+                                    <span>1. Tầng tán rừng Tràm & Thảm thực vật</span>
+                                    <span class="text-xs font-semibold px-2 py-0.5 bg-emerald-200 rounded">Sinh quyển</span>
+                                </div>
+                                <p class="text-xs text-forest-800 mt-1">Tràm cajuputi, dương xỉ, dây choại, sậy, năng tượng tạo sinh khối liên tục.</p>
+                            </div>
+
+                            <div class="bg-sky-100/90 border border-sky-300 rounded-xl p-3.5">
+                                <div class="font-bold text-sky-950 flex justify-between">
+                                    <span>2. Tầng nước ngập phèn / ngọt theo mùa</span>
+                                    <span class="text-xs font-semibold px-2 py-0.5 bg-sky-200 rounded">Thủy văn</span>
+                                </div>
+                                <p class="text-xs text-sky-900 mt-1">Giữ ẩm tự nhiên, ngăn quá trình oxy hóa tầng than bùn bên dưới và chống cháy rừng.</p>
+                            </div>
+
+                            <div class="bg-peat-800 text-amber-50 rounded-xl p-4 shadow-sm">
+                                <div class="font-bold text-honey-400 flex justify-between items-center">
+                                    <span>3. Tầng Than Bùn cổ (Dày 0,3m – 1,5m+)</span>
+                                    <span class="text-xs font-semibold px-2 py-0.5 bg-peat-700 text-amber-200 rounded">~6.000 năm</span>
+                                </div>
+                                <p class="text-xs text-amber-100/90 mt-1.5 leading-relaxed">
+                                    Xác thực vật bán phân hủy trong điều kiện yếm khí. Lưu trữ lượng Carbon hữu cơ cực lớn, có tính xốp cao như miếng bọt biển giữ nước.
+                                </p>
+                            </div>
+
+                            <div class="bg-stone-300/80 border border-stone-400 rounded-xl p-3">
+                                <div class="font-bold text-stone-800 text-xs flex justify-between">
+                                    <span>4. Tầng đất sét biển trầm tích Holocen</span>
+                                    <span>Nền đáy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PHẦN 2: HAI PHÂN KHU SINH THÁI (INTERACTIVE FILTER) ==================== -->
+    <section id="kham-pha-hai-vung" class="py-12 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header & Interactive Region Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-honey-600 block mb-2">Phân vùng địa lý & Bảo tồn</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-forest-950">
+                    Hai Trái Tim Rừng U Minh
+                </h2>
+            </div>
+
+            <!-- Interactive Region Switcher -->
+            <div class="inline-flex p-1.5 bg-white rounded-2xl border border-forest-900/15 shadow-sm self-start md:self-auto" role="tablist" aria-label="Chọn khu vực U Minh">
+                <button id="btn-region-all" onclick="setRegionFilter('all')" class="tab-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                    Xem tất cả (2 vùng)
+                </button>
+                <button id="btn-region-thuong" onclick="setRegionFilter('thuong')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-gray-700 hover:text-forest-900 transition-all cursor-pointer">
+                    U Minh Thượng
+                </button>
+                <button id="btn-region-ha" onclick="setRegionFilter('ha')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-gray-700 hover:text-forest-900 transition-all cursor-pointer">
+                    U Minh Hạ
+                </button>
+            </div>
+        </div>
+
+        <!-- Two Main Cards Container -->
+        <div id="regions-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- ==================== MỤC 1: VQG U MINH THƯỢNG ==================== -->
+            <article id="card-umt" class="bg-white rounded-3xl overflow-hidden border border-forest-900/10 shadow-md card-hover flex flex-col animate-fade-in">
+                <!-- Card Top Banner -->
+                <div class="bg-gradient-to-r from-forest-900 via-forest-800 to-emerald-800 p-6 sm:p-8 text-white relative">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 text-xs font-bold">
+                            MỤC 1 • TỈNH AN GIANG MỚI
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-honey-500/20 border border-honey-400/40 text-honey-300 text-xs font-semibold">
+                            Khu Ramsar thứ 2.228 Thế giới
+                        </span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
+                        Vườn Quốc gia U Minh Thượng
+                    </h3>
+                    <p class="text-forest-100/85 text-sm mt-2 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-honey-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Huyện U Minh Thượng, tỉnh An Giang mới (sau sáp nhập Kiên Giang – An Giang)
+                    </p>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <!-- 1. Vị trí & Hành chính -->
+                        <div>
+                            <h4 class="font-display font-bold text-base text-forest-900 flex items-center gap-2 mb-2">
+                                <span class="w-6 h-6 rounded-lg bg-forest-100 text-forest-800 flex items-center justify-center text-xs font-extrabold">01</span>
+                                Vị trí địa lý & Đơn vị hành chính mới
+                            </h4>
+                            <p class="text-sm text-gray-700 leading-relaxed bg-forest-50/70 p-3.5 rounded-xl border border-forest-100">
+                                Nằm trên địa bàn các xã thuộc <strong>huyện U Minh Thượng, tỉnh An Giang mới</strong> (được hình thành sau khi sáp nhập tỉnh Kiên Giang và tỉnh An Giang theo nghị quyết sắp xếp đơn vị hành chính cấp tỉnh năm 2025). Cụ thể, vùng lõi và vùng đệm tọa lạc trực tiếp trên địa bàn hai xã <strong>An Minh Bắc</strong> và <strong>Minh Thuận</strong>, với diện tích vùng lõi hơn 8.038 ha và vùng đệm rộng trên 13.000 ha.
+                            </p>
+                        </div>
+
+                        <!-- 2. Địa chất & Thủy văn -->
+                        <div>
+                            <h4 class="font-display font-bold text-base text-forest-900 flex items-center gap-2 mb-2">
+                                <span class="w-6 h-6 rounded-lg bg-peat-100 text-peat-800 flex items-center justify-center text-xs font-extrabold">02</span>
+                                Đặc điểm địa chất & Thủy văn
+                            </h4>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Là kiểu hệ sinh thái rừng tràm ngập nước phèn trên nền đất than bùn cổ xưa hình thành cách đây khoảng <strong>6.000 năm</strong>. Tầng than bùn tại đây có độ dày từ <strong>0,3m đến 1,5m</strong>, giữ nước quanh năm tạo nên hệ thống trảng cỏ ngập nước, đầm lầy và kênh rạch đan xen đặc thù, đóng vai trò điều tiết vi khí hậu cho cả vùng Tây Sông Hậu.
+                            </p>
+                        </div>
+
+                        <!-- 3. Đa dạng sinh học -->
+                        <div>
+                            <h4 class="font-display font-bold text-base text-forest-900 flex items-center gap-2 mb-3">
+                                <span class="w-6 h-6 rounded-lg bg-moss-100 text-moss-600 flex items-center justify-center text-xs font-extrabold">03</span>
+                                Đa dạng sinh học tiêu biểu
+                            </h4>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70">
+                                    <div class="font-bold text-xs uppercase tracking-wide text-forest-800 mb-1">🌿 Thực vật (> 250 loài)</div>
+                                    <p class="text-xs text-gray-700 leading-relaxed">
+                                        Ưu thế tuyệt đối là rừng tràm (<em class="italic">Melaleuca cajuputi</em>) nguyên sinh, cùng thảm thực vật phong phú gồm dương xỉ, sậy, năng tượng, bèo tấm, dây choại, móp gai...
+                                    </p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70">
+                                    <div class="font-bold text-xs uppercase tracking-wide text-peat-800 mb-1">🦅 Động vật & Thủy sản</div>
+                                    <p class="text-xs text-gray-700 leading-relaxed">
+                                        <strong>&gt;180 loài chim</strong> (giang sen, già đẫy Java, cò lạo Ấn Độ, điên điển, le khoang cổ); <strong>&gt;30 loài thú</strong> (rái cá lông mũi cực kỳ nguy cấp, mèo cá, tê tê Java, dơi ngựa lớn); hàng chục loài bò sát (rắn hổ mang chúa, trăn gấm, rùa răng) và cá đồng (cá lóc, cá thác lác, cá rô đồng).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Danh hiệu quốc tế Badges -->
+                    <div class="pt-4 border-t border-gray-100">
+                        <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2.5">Danh hiệu bảo tồn Quốc tế</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-forest-900 text-white text-xs font-semibold">
+                                🏆 Vườn Di sản ASEAN (2012)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-900 text-white text-xs font-semibold">
+                                🌐 Khu Ramsar Thế giới #2.228 (2016)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-moss-600 text-white text-xs font-semibold">
+                                🌿 Vùng lõi Khu DTSQ Thế giới
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==================== MỤC 2: VQG U MINH HẠ ==================== -->
+            <article id="card-umh" class="bg-white rounded-3xl overflow-hidden border border-peat-800/15 shadow-md card-hover flex flex-col animate-fade-in">
+                <!-- Card Top Banner -->
+                <div class="bg-gradient-to-r from-peat-900 via-peat-800 to-amber-900 p-6 sm:p-8 text-white relative">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-honey-400/20 border border-honey-300/30 text-honey-200 text-xs font-bold">
+                            MỤC 2 • TỈNH CÀ MAU MỚI
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold">
+                            Di sản Gác kèo ong Quốc gia
+                        </span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
+                        Vườn Quốc gia U Minh Hạ
+                    </h3>
+                    <p class="text-amber-100/85 text-sm mt-2 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-honey-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Huyện U Minh & Huyện Trần Văn Thời, tỉnh Cà Mau mới (sau sáp nhập Bạc Liêu – Cà Mau)
+                    </p>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <!-- 1. Vị trí & Hành chính -->
+                        <div>
+                            <h4 class="font-display font-bold text-base text-peat-900 flex items-center gap-2 mb-2">
+                                <span class="w-6 h-6 rounded-lg bg-peat-100 text-peat-800 flex items-center justify-center text-xs font-extrabold">01</span>
+                                Vị trí địa lý & Đơn vị hành chính mới
+                            </h4>
+                            <p class="text-sm text-gray-700 leading-relaxed bg-peat-50/80 p-3.5 rounded-xl border border-peat-200/60">
+                                Nằm trên địa bàn các xã thuộc <strong>huyện U Minh và huyện Trần Văn Thời, tỉnh Cà Mau mới</strong> (được hình thành sau khi sáp nhập tỉnh Bạc Liêu và tỉnh Cà Mau theo nghị quyết sắp xếp đơn vị hành chính cấp tỉnh năm 2025). Cụ thể trải rộng trên các xã <strong>Khánh An, Khánh Lâm</strong> (huyện U Minh) và <strong>Trần Hợi, Khánh Bình Tây Bắc</strong> (huyện Trần Văn Thời).
+                            </p>
+                        </div>
+
+                        <!-- 2. Địa chất & Thủy văn -->
+                        <div>
+                            <h4 class="font-display font-bold text-base text-peat-900 flex items-center gap-2 mb-2">
+                                <span class="w-6 h-6 rounded-lg bg-honey-100 text-honey-600 flex items-center justify-center text-xs font-extrabold">02</span>
+                                Đặc điểm địa chất & Thủy văn
+                            </h4>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Hệ sinh thái rừng tràm trên đất than bùn <strong>ngập nước ngọt theo mùa</strong>, nguồn nước phụ thuộc chủ yếu vào lượng nước mưa tự nhiên trong năm (mùa mưa ngập nước, mùa khô nước rút tạo độ ẩm đặc trưng). Tổng diện tích vùng lõi đạt <strong>hơn 8.527 ha</strong> cùng vùng đệm rộng lớn bao quanh.
+                            </p>
+                        </div>
+
+                        <!-- 3. Đa dạng sinh học -->
+                        <div>
+                            <h4 class="font-display font-bold text-base text-peat-900 flex items-center gap-2 mb-3">
+                                <span class="w-6 h-6 rounded-lg bg-forest-100 text-forest-800 flex items-center justify-center text-xs font-extrabold">03</span>
+                                Đa dạng sinh học tiêu biểu
+                            </h4>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70">
+                                    <div class="font-bold text-xs uppercase tracking-wide text-forest-800 mb-1">🌿 Thực vật (~176 loài)</div>
+                                    <p class="text-xs text-gray-700 leading-relaxed">
+                                        Đặc trưng với quần xã rừng tràm nguyên sinh và tái sinh trên lớp than bùn dày, dây choại, ráng, mây nước, sậy, bồn bồn, năng kim...
+                                    </p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70">
+                                    <div class="font-bold text-xs uppercase tracking-wide text-peat-800 mb-1">🦌 Động vật & Nghề rừng</div>
+                                    <p class="text-xs text-gray-700 leading-relaxed">
+                                        <strong>~23 loài thú</strong> (nai, heo rừng, khỉ đuôi dài, chồn hương, rái cá, tê tê); <strong>&gt;90 loài chim</strong> (quắm trắng, cò ốc, diệc xám, trích cồ); <strong>&gt;30 loài bò sát lưỡng cư</strong> (rắn hổ mang, trăn đất, kỳ đà hoa), thủy sản nước ngọt và ong mật rừng tràm.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Vai trò sinh thái & Di sản văn hóa -->
+                    <div class="pt-4 border-t border-gray-100">
+                        <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2.5">Vai trò sinh thái & Giá trị Di sản</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-honey-600 text-white text-xs font-semibold">
+                                🍯 Nghề gác kèo ong (Di sản Phi vật thể QG)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-forest-800 text-white text-xs font-semibold">
+                                💧 Điều tiết nước ngọt & Chống xói lở
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-peat-800 text-white text-xs font-semibold">
+                                🧬 Bảo tồn nguồn gen bán đảo Cà Mau
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ==================== PHẦN 3: BẢNG ĐỐI CHIẾU & BIỂU ĐỒ SO SÁNH ==================== -->
+    <section id="so-sanh" class="py-12 md:py-20 bg-peat-50/70 border-y border-peat-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-forest-700 bg-forest-100 px-3 py-1 rounded-full">Phân tích so sánh</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-forest-950 mt-3">
+                    Đối Chiếu Sinh Thái: U Minh Thượng & U Minh Hạ
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base mt-3">
+                    Dù cùng chung nguồn gốc địa chất rừng tràm trên đất than bùn, hai vùng sinh thái sở hữu những nét khác biệt rõ rệt về chế độ thủy văn, địa giới hành chính và cấu trúc quần xã sinh vật.
+                </p>
+            </div>
+
+            <!-- Visual Biodiversity Comparison Chart Bar -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-forest-900/10 mb-8">
+                <h3 class="font-display font-bold text-lg text-forest-950 mb-6 flex items-center justify-between flex-wrap gap-2">
+                    <span>Biểu đồ so sánh quy mô số lượng loài ghi nhận</span>
+                    <div class="flex items-center gap-4 text-xs font-semibold">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-forest-700 inline-block"></span> U Minh Thượng (An Giang)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-honey-500 inline-block"></span> U Minh Hạ (Cà Mau)</span>
+                    </div>
+                </h3>
+
+                <div class="space-y-5">
+                    <!-- Metric 1: Thực vật -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
+                            <span>Thực vật bậc cao</span>
+                            <span>250+ loài vs ~176 loài</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+                                <div class="bg-forest-700 h-3 rounded-full transition-all duration-700" style="width: 92%"></div>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+                                <div class="bg-honey-500 h-3 rounded-full transition-all duration-700" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metric 2: Chim -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
+                            <span>Hệ Chim (Đặc biệt chim nước & di cư)</span>
+                            <span>180+ loài vs 90+ loài</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+                                <div class="bg-forest-700 h-3 rounded-full transition-all duration-700" style="width: 88%"></div>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+                                <div class="bg-honey-500 h-3 rounded-full transition-all duration-700" style="width: 48%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metric 3: Thú -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-bold text-gray-800 mb-1.5">
+                            <span>Lớp Thú</span>
+                            <span>30+ loài vs ~23 loài</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+                                <div class="bg-forest-700 h-3 rounded-full transition-all duration-700" style="width: 78%"></div>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+                                <div class="bg-honey-500 h-3 rounded-full transition-all duration-700" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsive Comparison Table -->
+            <div class="bg-white rounded-3xl shadow-sm border border-forest-900/10 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-forest-950 text-white text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="py-4 px-5 sm:px-6 font-bold w-1/4">Tiêu chí đối chiếu</th>
+                                <th class="py-4 px-5 sm:px-6 font-bold w-[37.5%] bg-forest-900">VQG U Minh Thượng</th>
+                                <th class="py-4 px-5 sm:px-6 font-bold w-[37.5%] bg-peat-900">VQG U Minh Hạ</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 text-xs sm:text-sm text-gray-800">
+                            <tr class="hover:bg-forest-50/40 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-bold text-forest-950 bg-gray-50/60">Địa giới hành chính mới (Sau sáp nhập 2025)</td>
+                                <td class="py-4 px-5 sm:px-6">
+                                    <strong>Tỉnh An Giang mới</strong> (sáp nhập Kiên Giang & An Giang).<br>
+                                    <span class="text-gray-600 text-xs">Thuộc xã An Minh Bắc, Minh Thuận (huyện U Minh Thượng).</span>
+                                </td>
+                                <td class="py-4 px-5 sm:px-6">
+                                    <strong>Tỉnh Cà Mau mới</strong> (sáp nhập Bạc Liêu & Cà Mau).<br>
+                                    <span class="text-gray-600 text-xs">Thuộc xã Khánh An, Khánh Lâm (H. U Minh) và Trần Hợi, Khánh Bình Tây Bắc (H. Trần Văn Thời).</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-forest-50/40 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-bold text-forest-950 bg-gray-50/60">Diện tích vùng lõi</td>
+                                <td class="py-4 px-5 sm:px-6">Khoảng <strong>8.038 ha</strong> (vùng đệm &gt; 13.000 ha).</td>
+                                <td class="py-4 px-5 sm:px-6">Hơn <strong>8.527 ha</strong> (cùng vùng đệm lâm nghiệp rộng lớn).</td>
+                            </tr>
+                            <tr class="hover:bg-forest-50/40 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-bold text-forest-950 bg-gray-50/60">Đặc điểm thủy văn & Đất đai</td>
+                                <td class="py-4 px-5 sm:px-6">
+                                    Rừng tràm <strong>ngập nước phèn</strong> quanh năm trên lớp than bùn cổ dày <strong>0,3m – 1,5m</strong> (~6.000 năm).
+                                </td>
+                                <td class="py-4 px-5 sm:px-6">
+                                    Rừng tràm trên đất than bùn <strong>ngập nước ngọt theo mùa</strong>, phụ thuộc chủ yếu vào nước mưa.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-forest-50/40 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-bold text-forest-950 bg-gray-50/60">Loài đặc hữu & Tiêu biểu</td>
+                                <td class="py-4 px-5 sm:px-6">
+                                    Rái cá lông mũi (cực kỳ nguy cấp), mèo cá, tê tê Java, giang sen, già đẫy Java, cò lạo Ấn Độ, rùa răng.
+                                </td>
+                                <td class="py-4 px-5 sm:px-6">
+                                    Nai, heo rừng, khỉ đuôi dài, chồn hương, quắm trắng, cò ốc, kỳ đà hoa, ong mật rừng tràm (<em class="italic">Apis dorsata</em>).
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-forest-50/40 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-bold text-forest-950 bg-gray-50/60">Danh hiệu bảo tồn & Di sản</td>
+                                <td class="py-4 px-5 sm:px-6">
+                                    Vườn Di sản ASEAN (2012), Khu Ramsar thế giới thứ 2.228 (2016), Khu DTSQ Thế giới.
+                                </td>
+                                <td class="py-4 px-5 sm:px-6">
+                                    Khu DTSQ Thế giới; Nghề gác kèo ong U Minh Hạ là Di sản văn hóa phi vật thể quốc gia.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PHẦN 4: THƯ VIỆN KHÁM PHÁ SINH VẬT TƯƠNG TÁC ==================== -->
+    <section id="sinh-vat" class="py-14 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-honey-600 block mb-2">Interactive Biodiversity Explorer</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-forest-950">
+                    Thư Viện Động Thực Vật Đặc Trưng
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base mt-2 max-w-2xl">
+                    Lọc và tra cứu các loài sinh vật tiêu biểu đang sinh sống tại hai phân khu rừng tràm đất than bùn U Minh Thượng và U Minh Hạ.
+                </p>
+            </div>
+
+            <!-- Counter Badge -->
+            <div class="text-sm font-semibold text-forest-800 bg-forest-100 px-4 py-2 rounded-xl self-start lg:self-auto">
+                Đang hiển thị: <span id="species-count" class="font-extrabold text-forest-950">12</span> loài tiêu biểu
+            </div>
+        </div>
+
+        <!-- Filter Controls Bar -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-forest-900/10 shadow-sm mb-8 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- Filter by Region -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase text-gray-500 mr-1">Khu vực:</span>
+                    <button onclick="filterSpecies('region', 'all')" data-filter-region="all" class="species-region-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-forest-800 text-white transition-all cursor-pointer">
+                        Tất cả vùng
+                    </button>
+                    <button onclick="filterSpecies('region', 'thuong')" data-filter-region="thuong" class="species-region-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-forest-50 transition-all cursor-pointer">
+                        U Minh Thượng
+                    </button>
+                    <button onclick="filterSpecies('region', 'ha')" data-filter-region="ha" class="species-region-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-peat-50 transition-all cursor-pointer">
+                        U Minh Hạ
+                    </button>
+                </div>
+
+                <!-- Filter by Category -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase text-gray-500 mr-1">Nhóm loài:</span>
+                    <button onclick="filterSpecies('category', 'all')" data-filter-cat="all" class="species-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-peat-800 text-white transition-all cursor-pointer">
+                        Tất cả
+                    </button>
+                    <button onclick="filterSpecies('category', 'flora')" data-filter-cat="flora" class="species-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-emerald-50 transition-all cursor-pointer">
+                        🌿 Thực vật
+                    </button>
+                    <button onclick="filterSpecies('category', 'bird')" data-filter-cat="bird" class="species-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-sky-50 transition-all cursor-pointer">
+                        🦅 Chim
+                    </button>
+                    <button onclick="filterSpecies('category', 'mammal')" data-filter-cat="mammal" class="species-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-amber-50 transition-all cursor-pointer">
+                        🦦 Thú
+                    </button>
+                    <button onclick="filterSpecies('category', 'reptile_fish')" data-filter-cat="reptile_fish" class="species-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-lime-50 transition-all cursor-pointer">
+                        🐍 Bò sát & Cá
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Species Grid -->
+        <div id="species-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated dynamically via JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-forest-950 text-forest-100/80 pt-12 pb-8 border-t border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2.5 text-white font-display font-extrabold text-xl mb-3">
+                        <span class="w-3 h-3 rounded-full bg-honey-400"></span>
+                        Hệ sinh thái U Minh
+                    </div>
+                    <p class="text-sm text-forest-100/70 leading-relaxed">
+                        Cổng thông tin giáo dục trực quan về hệ sinh thái rừng tràm ngập nước trên nền đất than bùn cổ xưa tại Đồng bằng sông Cửu Long — Khu Dự trữ Sinh quyển Thế giới.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Địa giới hành chính cập nhật</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-forest-100/75">
+                        <li>• <strong>VQG U Minh Thượng:</strong> Huyện U Minh Thượng, tỉnh An Giang mới (sau sáp nhập Kiên Giang – An Giang).</li>
+                        <li>• <strong>VQG U Minh Hạ:</strong> Huyện U Minh & Trần Văn Thời, tỉnh Cà Mau mới (sau sáp nhập Bạc Liêu – Cà Mau).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Điều hướng nhanh</h4>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <a href="#tong-quan" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">Tổng quan địa chất</a>
+                        <a href="#kham-pha-hai-vung" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">U Minh Thượng & Hạ</a>
+                        <a href="#so-sanh" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">Bảng đối chiếu</a>
+                        <a href="#sinh-vat" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">Tra cứu sinh vật</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-forest-100/50">
+                <p>© 2026 Hệ sinh thái U Minh • Tài liệu giáo dục bảo tồn thiên nhiên Việt Nam.</p>
+                <p>Bảo vệ rừng tràm đất than bùn là bảo vệ lá phổi xanh của Đồng bằng sông Cửu Long.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Region Filter Logic (U Minh Thượng vs U Minh Hạ)
+        function setRegionFilter(region) {
+            const cardUmt = document.getElementById('card-umt');
+            const cardUmh = document.getElementById('card-umh');
+            const grid = document.getElementById('regions-grid');
+
+            const btnAll = document.getElementById('btn-region-all');
+            const btnThuong = document.getElementById('btn-region-thuong');
+            const btnHa = document.getElementById('btn-region-ha');
+
+            // Reset button styles
+            [btnAll, btnThuong, btnHa].forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-gray-700');
+            });
+
+            if (region === 'all') {
+                btnAll.classList.add('tab-active');
+                btnAll.classList.remove('text-gray-700');
+                cardUmt.classList.remove('hidden');
+                cardUmh.classList.remove('hidden');
+                grid.classList.remove('lg:grid-cols-1', 'max-w-4xl', 'mx-auto');
+                grid.classList.add('lg:grid-cols-2');
+            } else if (region === 'thuong') {
+                btnThuong.classList.add('tab-active');
+                btnThuong.classList.remove('text-gray-700');
+                cardUmt.classList.remove('hidden');
+                cardUmh.classList.add('hidden');
+                grid.classList.remove('lg:grid-cols-2');
+                grid.classList.add('lg:grid-cols-1', 'max-w-4xl', 'mx-auto');
+            } else if (region === 'ha') {
+                btnHa.classList.add('tab-active');
+                btnHa.classList.remove('text-gray-700');
+                cardUmh.classList.remove('hidden');
+                cardUmt.classList.add('hidden');
+                grid.classList.remove('lg:grid-cols-2');
+                grid.classList.add('lg:grid-cols-1', 'max-w-4xl', 'mx-auto');
+            }
+        }
+
+        // 3. Biodiversity Species Database
+        const speciesData = [
+            {
+                name: "Rái cá lông mũi",
+                scientific: "Lutra sumatrana",
+                category: "mammal",
+                categoryLabel: "Thú quý hiếm",
+                region: "thuong",
+                regionLabel: "U Minh Thượng (An Giang)",
+                status: "Cực kỳ nguy cấp (CR)",
+                statusColor: "bg-red-100 text-red-800 border-red-200",
+                icon: "🦦",
+                desc: "Một trong những loài thú hiếm nhất thế giới, từng được cho là tuyệt chủng nhưng được tái phát hiện với quần thể quan trọng tại rừng tràm ngập nước VQG U Minh Thượng."
+            },
+            {
+                name: "Cây Tràm bản địa",
+                scientific: "Melaleuca cajuputi",
+                category: "flora",
+                categoryLabel: "Thực vật ưu thế",
+                region: "both",
+                regionLabel: "Cả U Minh Thượng & Hạ",
+                status: "Loài chủ chốt (Keystone)",
+                statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                icon: "🌳",
+                desc: "Loài cây tạo nên diện mạo rừng U Minh, thích nghi hoàn hảo với đất phèn và than bùn ngập nước, cung cấp tinh dầu tràm và nguồn hoa cho ong rừng."
+            },
+            {
+                name: "Già đẫy Java",
+                scientific: "Leptoptilos javanicus",
+                category: "bird",
+                categoryLabel: "Chim nước lớn",
+                region: "thuong",
+                regionLabel: "U Minh Thượng (An Giang)",
+                status: "Sắp nguy cấp (VU)",
+                statusColor: "bg-amber-100 text-amber-800 border-amber-200",
+                icon: "🦅",
+                desc: "Loài chim hạc cỡ lớn kiếm ăn tại các trảng cỏ ngập nước và đầm lầy của U Minh Thượng, sải cánh có thể rộng tới hơn 2 mét."
+            },
+            {
+                name: "Nai rừng U Minh",
+                scientific: "Rusa unicolor",
+                category: "mammal",
+                categoryLabel: "Thú móng guốc",
+                region: "ha",
+                regionLabel: "U Minh Hạ (Cà Mau)",
+                status: "Sắp nguy cấp (VU)",
+                statusColor: "bg-amber-100 text-amber-800 border-amber-200",
+                icon: "🦌",
+                desc: "Loài thú lớn tiêu biểu tại vùng lõi VQG U Minh Hạ, thường kiếm ăn vào sáng sớm và chiều muộn dọc các trảng sậy và rừng tràm tái sinh."
+            },
+            {
+                name: "Tê tê Java",
+                scientific: "Manis javanica",
+                category: "mammal",
+                categoryLabel: "Thú quý hiếm",
+                region: "both",
+                regionLabel: "Cả U Minh Thượng & Hạ",
+                status: "Cực kỳ nguy cấp (CR)",
+                statusColor: "bg-red-100 text-red-800 border-red-200",
+                icon: "🦔",
+                desc: "Loài thú ăn kiến có vảy sừng đặc trưng, hoạt động về đêm trên các gò đất cao và thân cây mục trong rừng tràm đất than bùn."
+            },
+            {
+                name: "Quắm trắng (Cò quăm)",
+                scientific: "Threskiornis melanocephalus",
+                category: "bird",
+                categoryLabel: "Chim nước",
+                region: "ha",
+                regionLabel: "U Minh Hạ (Cà Mau)",
+                status: "Sắp bị đe dọa (NT)",
+                statusColor: "bg-orange-100 text-orange-800 border-orange-200",
+                icon: "🦢",
+                desc: "Loài chim có bộ lông trắng muốt nổi bật với đầu và cổ đen không lông, mỏ cong dài chuyên mò tìm thủy sinh vật vùng ngập ngọt U Minh Hạ."
+            },
+            {
+                name: "Rắn hổ mang chúa",
+                scientific: "Ophiophagus hannah",
+                category: "reptile_fish",
+                categoryLabel: "Bò sát",
+                region: "both",
+                regionLabel: "Cả U Minh Thượng & Hạ",
+                status: "Sắp nguy cấp (VU)",
+                statusColor: "bg-amber-100 text-amber-800 border-amber-200",
+                icon: "🐍",
+                desc: "Loài rắn độc dài nhất thế giới, đóng vai trò kiểm soát cân bằng quần thể bò sát và gặm nhấm trong hệ sinh thái rừng ngập nước."
+            },
+            {
+                name: "Dây Choại (Ráng choại)",
+                scientific: "Stenochlaena palustris",
+                category: "flora",
+                categoryLabel: "Thực vật dương xỉ",
+                region: "both",
+                regionLabel: "Cả U Minh Thượng & Hạ",
+                status: "Đặc trưng bản địa",
+                statusColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                icon: "🌿",
+                desc: "Loài dương xỉ leo bám dày đặc trên thân tràm và mặt đất than bùn, giúp giữ ẩm tầng mặt và là đặc sản rau rừng nổi tiếng của vùng U Minh."
+            },
+            {
+                name: "Mèo cá",
+                scientific: "Prionailurus viverrinus",
+                category: "mammal",
+                categoryLabel: "Thú ăn thịt nhỏ",
+                region: "thuong",
+                regionLabel: "U Minh Thượng (An Giang)",
+                status: "Sắp nguy cấp (VU)",
+                statusColor: "bg-amber-100 text-amber-800 border-amber-200",
+                icon: "🐆",
+                desc: "Loài mèo hoang dã có màng bơi nhẹ ở chân, bơi lội rất giỏi để săn cá đồng và chim nước trong các kênh rạch nội đồng U Minh Thượng."
+            },
+            {
+                name: "Kỳ đà hoa",
+                scientific: "Varanus salvator",
+                category: "reptile_fish",
+                categoryLabel: "Bò sát lớn",
+                region: "ha",
+                regionLabel: "U Minh Hạ (Cà Mau)",
+                status: "Bảo vệ nhóm IIB",
+                statusColor: "bg-sky-100 text-sky-800 border-sky-200",
+                icon: "🦎",
+                desc: "Loài bò sát bán thủy sinh kích thước lớn, thường xuất hiện dọc các tuyến kênh và rừng tràm ngập nước ngọt tại U Minh Hạ."
+            },
+            {
+                name: "Giang sen",
+                scientific: "Mycteria leucocephala",
+                category: "bird",
+                categoryLabel: "Chim di cư",
+                region: "thuong",
+                regionLabel: "U Minh Thượng (An Giang)",
+                status: "Sắp bị đe dọa (NT)",
+                statusColor: "bg-orange-100 text-orange-800 border-orange-200",
+                icon: "🦩",
+                desc: "Loài chim thuộc họ Hạc với chỏm lông hồng rực ở đuôi và cánh, thường tập trung thành đàn lớn tại sân chim VQG U Minh Thượng."
+            },
+            {
+                name: "Cá thác lác còm",
+                scientific: "Chitala ornata",
+                category: "reptile_fish",
+                categoryLabel: "Thủy sản nước ngọt",
+                region: "both",
+                regionLabel: "Cả U Minh Thượng & Hạ",
+                status: "Nguồn gen bản địa",
+                statusColor: "bg-teal-100 text-teal-800 border-teal-200",
+                icon: "🐟",
+                desc: "Loài cá nước ngọt đặc hữu vùng đất ngập nước ĐBSCL, sinh trưởng mạnh trong môi trường nước giàu mùn hữu cơ của rừng tràm U Minh."
+            }
+        ];
+
+        let currentRegionFilter = 'all';
+        let currentCatFilter = 'all';
+
+        function filterSpecies(type, value) {
+            if (type === 'region') {
+                currentRegionFilter = value;
+                document.querySelectorAll('.species-region-btn').forEach(btn => {
+                    if (btn.dataset.filterRegion === value) {
+                        btn.classList.remove('bg-gray-100', 'text-gray-700');
+                        btn.classList.add('bg-forest-800', 'text-white');
+                    } else {
+                        btn.classList.add('bg-gray-100', 'text-gray-700');
+                        btn.classList.remove('bg-forest-800', 'text-white');
+                    }
+                });
+            } else if (type === 'category') {
+                currentCatFilter = value;
+                document.querySelectorAll('.species-cat-btn').forEach(btn => {
+                    if (btn.dataset.filterCat === value) {
+                        btn.classList.remove('bg-gray-100', 'text-gray-700');
+                        btn.classList.add('bg-peat-800', 'text-white');
+                    } else {
+                        btn.classList.add('bg-gray-100', 'text-gray-700');
+                        btn.classList.remove('bg-peat-800', 'text-white');
+                    }
+                });
+            }
+            renderSpecies();
+        }
+
+        function renderSpecies() {
+            const grid = document.getElementById('species-grid');
+            const countSpan = document.getElementById('species-count');
+
+            const filtered = speciesData.filter(item => {
+                const matchRegion = currentRegionFilter === 'all' || item.region === currentRegionFilter || item.region === 'both';
+                const matchCat = currentCatFilter === 'all' || item.category === currentCatFilter;
+                return matchRegion && matchCat;
+            });
+
+            countSpan.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-dashed border-gray-300">
+                        <p class="text-gray-500 font-medium">Không tìm thấy loài phù hợp với bộ lọc hiện tại.</p>
+                        <button onclick="filterSpecies('region', 'all'); filterSpecies('category', 'all');" class="mt-3 px-4 py-2 rounded-xl bg-forest-800 text-white text-xs font-bold">
+                            Đặt lại bộ lọc
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(sp => `
+                <div class="bg-white rounded-2xl p-5 border border-forest-900/10 shadow-sm card-hover flex flex-col justify-between animate-fade-in">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="w-12 h-12 rounded-2xl bg-forest-50 border border-forest-100 flex items-center justify-center text-2xl shadow-inner">
+                                ${sp.icon}
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${sp.statusColor}">
+                                ${sp.status}
+                            </span>
+                        </div>
+                        
+                        <h3 class="font-display font-bold text-lg text-forest-950">${sp.name}</h3>
+                        <p class="text-xs italic text-peat-600 font-medium mb-3">${sp.scientific}</p>
+                        
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                            ${sp.desc}
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] font-semibold">
+                        <span class="text-forest-800 bg-forest-50 px-2.5 py-1 rounded-md">${sp.categoryLabel}</span>
+                        <span class="text-peat-700">${sp.regionLabel}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initial render on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSpecies();
+        });
+    </script>
+</body>
+</html>
